@@ -29,7 +29,12 @@ h1{font-size:clamp(46px,13vw,76px);line-height:1;color:#ffd21f;-webkit-text-stro
  <h1>SAMOSA<br>CHOR 2</h1>
  <p>Samosa churaya hai… ab bhaagna padega! 😂 Peeche gussa halwai hai.</p>
  <a class="btn" href="#video">▶ Video dekho</a>
- <span class="soon">🚀 Jaldi aa raha hai!</span>
+ <a class="btn" id="dl" href="app-debug.apk" download="Samosa-Chor-2.apk" hidden>⬇️ Game Download karo</a>
+ <span class="soon" id="soon">🚀 Jaldi aa raha hai!</span>
+ <script>
+ /* button tabhi dikhega jab APK file repo mein ho */
+ fetch('app-debug.apk',{method:'HEAD',cache:'no-store'}).then(r=>{if(!r.ok)return;document.getElementById('dl').hidden=false;document.getElementById('soon').textContent='Android phone ke liye'}).catch(()=>{});
+ </script>
 </header>
 
 <style>
